@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MGA Remote Call</title><style>
+body{margin:0;background:#0b1730;color:#e8edf5;font:16px system-ui,sans-serif}
+main{display:grid;gap:12px;padding:12px;max-width:1000px;margin:auto}
+video{width:100%;max-height:65vh;object-fit:contain;background:#000;border-radius:8px}
+input,select,button,meter{box-sizing:border-box;width:100%;margin:4px 0;padding:10px;font:inherit;border-radius:6px;border:1px solid #345;background:#152647;color:inherit}
+button{background:#1d5fd1}button:disabled{opacity:.5}meter{padding:0}
+@media (orientation:landscape){main{grid-template-columns:3fr 2fr}video{max-height:90vh}}
+</style></head><body><main>
+<video id="preview" autoplay muted playsinline></video>
+<section><h2>MGA Remote Call</h2>
+<input id="name" placeholder="Seu nome" maxlength="60"><input id="pw" type="password" placeholder="Senha (se houver)">
+<button id="start">Ativar câmera e microfone</button>
+<select id="cam" aria-label="Câmera"></select><select id="mic" aria-label="Microfone"></select><select id="out" aria-label="Saída de áudio" hidden></select>
+<meter id="level" min="0" max="0.3" aria-label="Nível do microfone"></meter>
+<button id="camBtn" disabled>Desligar câmera</button><button id="micBtn" disabled>Desligar microfone</button>
+<button id="join" disabled>Entrar</button><button id="leave" hidden>Sair</button>
+<p id="status" role="status"></p><p id="aec"></p><audio id="remote" autoplay playsinline></audio></section>
+</main><script src="/app.js"></script></body></html>
