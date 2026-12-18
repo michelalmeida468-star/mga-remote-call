@@ -1,0 +1,24 @@
+name: windows
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: mga }
+      - uses: actions/checkout@v4
+        with: { repository: obsproject/obs-plugintemplate, ref: 3e7d7ac3b5342cd7d9b88890b9c70b472d1520fc, path: tpl }
+      - name: Build
+        shell: pwsh
+        run: |
+          Copy-Item mga/src/plugin-main.c tpl/src/ -Force
+          Copy-Item mga/data/locale/* tpl/data/locale/ -Force
+          $j = Get-Content tpl/buildspec.json -Raw | ConvertFrom-Json
+          $j.name = 'mga-remote-call'; $j.displayName = 'MGA Remote Call'; $j.version = '0.1.0'
+          $j | ConvertTo-Json -Depth 10 | Set-Content tpl/buildspec.json
+          cd tpl
+          cmake --preset windows-ci-x64
+          cmake --build --preset windows-x64 --config RelWithDebInfo
+          cmake --install build_x64 --prefix ../out --config RelWithDebInfo
+      - uses: actions/upload-artifact@v4
+        with: { name: mga-remote-call-windows-x64, path: out, if-no-files-found: error }
